@@ -5,7 +5,7 @@
 A small pilot of the workflow in the project description: simulate structure formation, train a generative model on the output, judge it with statistics. It is a toy 2D pilot using the Zel'dovich approximation (first-order Lagrangian perturbation theory), not an N-body code, not 3D, and not research.
 
 ## How to reproduce
-Run `pilot.ipynb` top to bottom. Base seed 1234; map i uses seed [1234, {i}]. Device used: NVIDIA GeForce RTX 4060 Laptop GPU.
+Run `pilot.ipynb` top to bottom. Base seed 1234; map i uses seed [1234, i]. Device used: NVIDIA GeForce RTX 4060 Laptop GPU.
 Config: N=64, n_s=-1.0, k_cut=16.0, sigma_disp=1.5, M=10000, z_dim=64, beta=1.0, epochs=60, batch size=128, lr=0.001, KL warm-up=10 epochs. Training data: fresh maps every epoch (seeds [2234, epoch, i]); validation and test maps are fixed.
 
 ## Method
@@ -18,7 +18,7 @@ Config: N=64, n_s=-1.0, k_cut=16.0, sigma_disp=1.5, M=10000, z_dim=64, beta=1.0,
 - Mass conservation: max |mean(delta)| = 1.6e-16.
 - Linear-theory limit (sigma_disp = 0.05): corr(delta, delta_lin) = 0.891 on average. Not exactly 1 because CIC on a grid acts like a finite-difference derivative, which differs from the spectral derivative at high k.
 - Spectrum slope of delta_lin at k=1..6: -0.91 (n_s = -1.0).
-- TODO: why I chose sigma_disp (clear filaments and voids, not noise, not total collapse).
+- I chose sigma_disp = 1.5, because there was a lot of noise at 0.5 and 1.0 with weak filaments while 2.0 and 3.0 show large grid aligned artefacts from the one particle per cell lattice. 1.5 sits in between. 
 
 ## Results
 ![maps](figures/fig1_map_grid.png)  ![pk](figures/fig2_power_spectrum.png)  ![pdf](figures/fig3_pixel_pdf.png)
@@ -49,7 +49,7 @@ Config: N=64, n_s=-1.0, k_cut=16.0, sigma_disp=1.5, M=10000, z_dim=64, beta=1.0,
 | z=1024, beta=1.0 | 1024/1024 | 120 | 118 | 594.691 | 14 | 18.1 | 0.495 |
 
 
-All numbers come from one run (seed 1234, RTX 4060 Laptop GPU, one seed and one dataset). Wording below is "consistent with", not "confirmed".
+All numbers come from one run (seed 1234, RTX 4060 Laptop GPU). Wording below is "consistent with", not "confirmed".
 
 ### 1. First attempt: overfitting, diagnosed and fixed
 With a fixed 8,000-map training set the validation loss bottomed out at epoch 4 of 60 while training loss kept falling (see `figures_baseline/`, tag `v1-baseline`). Generating fresh maps every epoch fixed this: best validation epochs were 54 (z=64), 53 (z=64, β=0.1) and 55 (z=256) of 60, and 118 of 120 for z=1024.
