@@ -52,7 +52,7 @@ Config: N=64, n_s=-1.0, k_cut=16.0, sigma_disp=1.5, M=10000, z_dim=64, beta=1.0,
 All numbers come from one run (seed 1234, RTX 4060 Laptop GPU). Wording below is "consistent with", not "confirmed".
 
 ### 1. First attempt: overfitting, diagnosed and fixed
-With a fixed 8,000-map training set the validation loss bottomed out at epoch 4 of 60 while training loss kept falling (see `figures_baseline/`, tag `v1-baseline`). Generating fresh maps every epoch fixed this: best validation epochs were 54 (z=64), 53 (z=64, β=0.1) and 55 (z=256) of 60, and 118 of 120 for z=1024.
+With a fixed 8,000-map training set the validation loss bottomed out at epoch 4 of 60 while training loss kept falling (see `figures/`, tag `v1-baseline`). Generating fresh maps every epoch fixed this: best validation epochs were 54 (z=64), 53 (z=64, β=0.1) and 55 (z=256) of 60, and 118 of 120 for z=1024.
 
 ### 2. What the VAE gets right and wrong
 - It reproduces some large-scale structure but loses almost all power at high k. At k ≥ 16 the generated spectrum keeps only 0.2% (z=64), 5.8% (z=256) and 11.0% (z=1024) of the true power, against 99.5% for the Gaussian baseline.
